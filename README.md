@@ -52,7 +52,7 @@ jobs:
 allowed_paths = ["README\\.md", "LICENSE", "src/[a-z0-9_/]+\\.py"]
 # forbidden_ext = [".woff2"]
 # max_blob = 2000000
-# allowed_emails = ["hello@example.org"]
+# allowed_emails = ["<address>"]
 # [extra_patterns]
 # "Ghost Admin API key" = "\\b[0-9a-f]{24}:[0-9a-f]{64}\\b"
 ```

@@ -8,7 +8,7 @@ checked-out commit of the public main. The project policy is read from
     allowed_paths = ["README\\.md", "src/[a-z0-9_/]+\\.py"]   # regex, full match, required
     forbidden_ext = [".woff2", ".map"]                       # optional, added to defaults
     max_blob = 2000000                                       # optional, bytes
-    allowed_emails = ["hello@example.org"]                    # optional
+    allowed_emails = ["<address>"]                           # optional
     [extra_patterns]                                          # optional, label = regex
     "Ghost Admin API key" = "\\b[0-9a-f]{24}:[0-9a-f]{64}\\b"
 
