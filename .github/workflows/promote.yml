@@ -6,7 +6,8 @@ name: Promote (reusable)
 # `.github/` always comes from the caller's main; the gate policy is read from
 # the caller's `.github/transit.toml` on main.
 #
-# Caller secrets: PROMOTE_APP_KEY (private key of the promotion GitHub App,
+# Secrets, passed by the caller or set on the job environment (default
+# `promotion`, restrict it to main): PROMOTE_APP_KEY (private key of the promotion GitHub App,
 # installed on the transit and public repositories), PRIVATE_LEXICON (regular
 # expression of private terms). Caller input: app_client_id (its variable
 # PROMOTE_APP_CLIENT_ID).
@@ -35,11 +36,15 @@ on:
       commit_title:
         type: string
         default: Promote transit update
+      environment:
+        description: "deployment environment of the job; its secrets override the passed ones"
+        type: string
+        default: promotion
     secrets:
       PROMOTE_APP_KEY:
-        required: true
+        required: false
       PRIVATE_LEXICON:
-        required: true
+        required: false
 
 permissions:
   contents: read
@@ -49,6 +54,7 @@ jobs:
   promote:
     if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
+    environment: ${{ inputs.environment }}
     timeout-minutes: 40
     steps:
       - name: Check inputs

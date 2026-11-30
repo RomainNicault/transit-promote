@@ -57,7 +57,7 @@ allowed_paths = ["README\\.md", "LICENSE", "src/[a-z0-9_/]+\\.py"]
 # "Ghost Admin API key" = "\\b[0-9a-f]{24}:[0-9a-f]{64}\\b"
 ```
 
-- Secrets `PROMOTE_APP_KEY` (private key of the promotion App) and `PRIVATE_LEXICON` (one regular expression), variable `PROMOTE_APP_CLIENT_ID`.
+- Secrets `PROMOTE_APP_KEY` (private key of the promotion App) and `PRIVATE_LEXICON` (one regular expression), on the repository or on the job environment (input `environment`, default `promotion`, restricted to `main`), variable `PROMOTE_APP_CLIENT_ID`. Add `repository_dispatch: types: [promote]` to let a token with Contents write trigger a run (scheduled runs can lag by hours).
 - The promotion App needs Contents and Pull requests (write) on both the public and the transit repositories.
 
 Optional inputs: `candidate_ref` (default `publication`), `require_deployed` (candidate must carry a `deployed/*` tag in the transit), `min_interval_hours` (default 0), `commit_title`.
